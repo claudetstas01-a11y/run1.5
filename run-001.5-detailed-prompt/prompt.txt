@@ -1,0 +1,99 @@
+Here's a revised version with the framework left open:
+
+You are an experienced frontend/game engineer.
+Your task is to design and build a complete, playable Tetris-style game accessible via desktop (browser-based webapp). The implementation must be functional, interactive, and structured according to good engineering practices.
+Technical Requirements
+
+Use the an appropriate code frame for rendering
+Do not use external game engines
+Do not rely on external assets (use shapes/colours only)
+Choose an appropriate framework or vanilla JS setup — justify your choice
+The application must run locally with a simple setup command (e.g. npm install && npm run dev or equivalent)
+
+Core Functional Requirements
+Implement a standard Tetris game with:
+
+Grid-based board (e.g. 10x20)
+Tetromino pieces with correct rotation behaviour
+Collision detection (walls, floor, other pieces)
+Line clearing logic
+Scoring system
+Game over condition
+
+Game Loop Requirements
+
+Use requestAnimationFrame
+Separate:
+
+update() → game logic
+render() → drawing
+
+
+Do not place game logic inside UI/component render cycles
+Do not use setInterval for core gameplay
+
+Input Handling
+
+Arrow keys: Left/Right — move, Down — soft drop
+Z/X — rotate
+Space — hard drop
+Left Shift — store/swap piece
+Input must be responsive and support rapid key presses
+
+UI / UX
+
+Display: Score, game state (running / paused / game over)
+Implement: Start, Pause, Restart
+
+Architecture Constraints
+
+Strict separation between:
+
+Game state / logic
+Rendering (Canvas)
+Input handling
+
+
+Game state must not be coupled to UI render cycles if it updates every frame
+Use plain JS objects or classes for core game logic
+
+Implementation Steps
+Follow this order:
+
+Choose and set up your toolchain — briefly justify the choice
+Implement grid and rendering layer
+Implement single falling piece
+Add movement controls
+Implement collision detection
+Add rotation logic
+Implement line clearing
+Add scoring
+Add game loop with timing control
+Add UI elements (score, controls)
+Add polish (animations, smoother movement)
+
+Validation (VERY IMPORTANT)
+After implementation, act as a QA agent and attempt to break the game:
+
+Rotate pieces near walls
+Stack pieces to trigger edge collisions
+Check line clearing edge cases
+Verify game over condition
+Identify all issues, fix them, and write unit tests
+
+Optional Extension
+
+Implement multiplayer:
+
+Split-screen (two sets of controls)
+
+Output Requirements
+
+Provide a clear file structure
+Ensure code runs without errors
+Keep code modular and readable
+Briefly explain key architectural decisions
+Log decisions into a decisions.md
+Follow the CLAUDE.md, and work within the repo folder.
+
+Do not skip validation. Continue iterating until the game is stable and playable.
